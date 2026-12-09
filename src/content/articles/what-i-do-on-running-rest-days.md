@@ -1,7 +1,7 @@
 ---
 title: 跑休日做些什么
 description: 跑休日里，我散步、逛早市、买早餐和打扫房间，也重新看见那些容易被忽略的生活小事。
-publishedAt: 2026-06-10
+publishedAt: 2026-06-09
 category: life
 tags:
   - 跑休日

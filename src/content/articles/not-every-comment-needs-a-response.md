@@ -1,7 +1,7 @@
 ---
 title: 公开写作以后，不是每条评论都要回应
 description: 既然是公开表达，就难免会遇到不同的声音。与其纠缠，非要说服对方或者证明自己，不如学会放手。
-publishedAt: 2026-05-15
+publishedAt: 2026-04-28
 category: creation
 tags:
   - 公开写作

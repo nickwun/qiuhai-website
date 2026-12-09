@@ -1,7 +1,7 @@
 ---
 title: 变成自己写下的样子
 description: 重读过去的比赛记录，我发现自己不只留下了当时的想法，也在后来的经历中，慢慢靠近曾经写下的样子。
-publishedAt: 2026-09-25
+publishedAt: 2026-09-24
 category: creation
 tags:
   - 写作

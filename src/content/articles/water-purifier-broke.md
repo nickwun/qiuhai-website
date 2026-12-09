@@ -1,7 +1,7 @@
 ---
 title: 净水器坏了以后，我才想起要备点水
 description: 净水器突然不出水，晨跑和日常用水节奏都被打乱。我才意识到，习惯便捷以后，也需要保留简单的备用方案。
-publishedAt: 2026-07-19
+publishedAt: 2026-07-18
 category: life
 tags:
   - 普通生活

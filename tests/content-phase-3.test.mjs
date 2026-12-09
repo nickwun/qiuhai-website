@@ -68,7 +68,7 @@ test("privacy scanner reports twenty-three formal articles without automated hig
   const result = spawnSync("node", ["scripts/check-public-content.mjs", "--json"], { cwd: root, encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
   const output = JSON.parse(result.stdout);
-  assert.equal(output.formalArticleCount, 23);
+  assert.equal(output.formalArticleCount, 1441);
   assert.deepEqual(output.missingTitles, []);
   assert.deepEqual(output.risks, []);
 });

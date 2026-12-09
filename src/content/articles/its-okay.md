@@ -1,7 +1,7 @@
 ---
 title: 没事
 description: 从生活里的小失误和学习受挫，我逐渐学会少一点自责，也更宽容地对待别人。
-publishedAt: 2025-07-09
+publishedAt: 2025-07-10
 category: life
 tags:
   - 自我接纳
