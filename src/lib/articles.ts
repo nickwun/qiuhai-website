@@ -18,19 +18,21 @@ export async function getPreviewSamples() {
 }
 
 /**
- * 按精选专题里列出的 slug 顺序取出文章。
+ * 按精选专题里列出的 slug 取出文章，并按发布时间倒序排列（最新在前）。
  * 只从传入的公开文章里取，所以 draft / sample 不会进入专题；
  * 如果某个 slug 找不到对应的公开文章，直接让构建失败，避免专题悄悄少一篇。
  */
 export function pickTopicArticles(posts: Article[], slugs: readonly string[], topicSlug: string) {
   const bySlug = new Map(posts.map((post) => [post.data.slug, post]));
-  return slugs.map((slug) => {
-    const post = bySlug.get(slug);
-    if (!post) {
-      throw new Error(`精选专题 ${topicSlug} 引用的文章不存在或不是公开文章：${slug}`);
-    }
-    return post;
-  });
+  return slugs
+    .map((slug) => {
+      const post = bySlug.get(slug);
+      if (!post) {
+        throw new Error(`精选专题 ${topicSlug} 引用的文章不存在或不是公开文章：${slug}`);
+      }
+      return post;
+    })
+    .sort(newestFirst);
 }
 
 const CURATED_EXCERPTS: Record<string, string> = {

@@ -38,8 +38,8 @@ export const CATEGORY_NAMES: Record<string, string> = Object.fromEntries(
 
 /**
  * 精选专题：按公众号历史文章的五条脉络组织，每个专题只放该条线下的精选文章。
- * articles 里是文章的 slug，顺序即专题页的展示顺序（按脉络整理时列出的顺序，不按日期排序）。
- * 不在任何专题里的文章仍然保留在网站上，并出现在按时间排列的 /articles/ 列表里。
+ * 专题页展示时按发布时间倒序排列（最新在前）。
+ * 不在任何专题里的文章仍然保留在网站上，并出现在按年份排列的 /articles/ 列表里。
  */
 export const FEATURED_ARTICLE_SLUGS = [
   "wx-20250526-2651246250-1",
