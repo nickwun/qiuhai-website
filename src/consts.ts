@@ -2,7 +2,7 @@ export const SITE = {
   name: "秋海",
   serviceName: "跑步写作手记",
   subtitle: "跑步、写作与普通生活",
-  description: "秋海的个人博客，记录跑步、写作、作品与普通生活。",
+  description: "秋海的个人博客，记录跑步、写作与普通生活。",
   author: "秋海",
 };
 
@@ -41,11 +41,20 @@ export const CATEGORY_NAMES: Record<string, string> = Object.fromEntries(
  * articles 里是文章的 slug，顺序即专题页的展示顺序（按脉络整理时列出的顺序，不按日期排序）。
  * 不在任何专题里的文章仍然保留在网站上，并出现在按时间排列的 /articles/ 列表里。
  */
+export const FEATURED_ARTICLE_SLUGS = [
+  "wx-20250526-2651246250-1",
+  "before-memory-fades-understanding-grandfather",
+  "wx-20240109-2651243146-1",
+  "wx-20261127-2651251672-1",
+  "wx-20260416-2651249871-1",
+  "wx-20261205-2651251700-1",
+] as const;
+
 export const TOPICS = [
   {
     slug: "running-and-self",
-    name: "跑步与自我：从“紧绷自证”到“松手告别”",
-    description: "一个普通跑者这些年经历厌跑、重新跑起来、堆跑量、执着于破三，再到慢慢放下的过程。",
+    name: "跑步与自我",
+    description: "一个普通跑者从厌跑、堆跑量、执着破三，再到慢慢松手的过程。",
     marker: "01",
     articles: [
       "wx-20160705-2651239892-1",
@@ -78,8 +87,8 @@ export const TOPICS = [
   },
   {
     slug: "family-aging-and-life",
-    name: "亲人、衰老、生死与非虚构现场",
-    description: "写具体的人和身边的事，关于亲人、衰老、生死，以及生活里的一些现场。",
+    name: "亲人与现场",
+    description: "写具体的人和身边的事，关于亲人、衰老、生死，以及生活里的现场。",
     marker: "02",
     articles: [
       "wx-20160331-403756223-1",
@@ -110,8 +119,8 @@ export const TOPICS = [
   },
   {
     slug: "parenting-and-growth",
-    name: "育儿、父职与自我成长",
-    description: "从初为人父时的逃避和失控，到学会道歉、慢慢放手，陪着孩子走第一步。",
+    name: "父职与育儿",
+    description: "从初为人父时的逃避和失控，到学会道歉、慢慢放手，陪孩子走第一步。",
     marker: "03",
     articles: [
       "wx-20220615-2651240029-1",
@@ -130,8 +139,8 @@ export const TOPICS = [
   },
   {
     slug: "freelance-and-midlife",
-    name: "自由职业、中年处境与人性自剖",
-    description: "关于自由职业、中年的生计，以及对自己身上的贪婪、怯懦与和解的坦白。",
+    name: "中年与自省",
+    description: "关于自由职业、中年处境，以及对自己身上虚荣、怯懦与和解的坦白。",
     marker: "04",
     articles: [
       "wx-20220629-2651240084-1",
@@ -151,8 +160,8 @@ export const TOPICS = [
   },
   {
     slug: "writing-and-ai",
-    name: "写作、社交距离与 AI 时代",
-    description: "为什么写、写给谁看、为什么不敢发朋友圈，以及怎样和 AI 共处。",
+    name: "写作与 AI",
+    description: "为什么写、写给谁看、为什么不发朋友圈，以及怎样和 AI 共处。",
     marker: "05",
     articles: [
       "wx-20230327-2651241438-1",
@@ -168,3 +177,7 @@ export const TOPICS = [
     ],
   },
 ] as const;
+
+export const CURATED_ARTICLE_SLUGS = new Set<string>(
+  TOPICS.flatMap((topic) => [...topic.articles]),
+);

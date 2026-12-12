@@ -1,18 +1,72 @@
 ---
-import ArticleCard from "../../components/ArticleCard.astro";
 import PageIntro from "../../components/PageIntro.astro";
+import { CURATED_ARTICLE_SLUGS } from "../../consts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPublicArticles } from "../../lib/articles";
 
 const posts = await getPublicArticles();
+
+const yearGroups = Array.from(
+  posts.reduce((map, post) => {
+    const year = String(post.data.publishedAt.getFullYear());
+    const list = map.get(year) ?? [];
+    list.push(post);
+    map.set(year, list);
+    return map;
+  }, new Map<string, typeof posts>()),
+).map(([year, items]) => ({ year, items }));
+
+const formatMonthDay = (date: Date) => {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${month}-${day}`;
+};
 ---
 
-<BaseLayout title="文章" description="秋海关于跑步、写作与普通生活的公开文章。">
-  <PageIntro eyebrow="Archive" title="文章" description="按时间整理所有公开文章。它们来自不同阶段，也保留各自当时的语气。" />
+<BaseLayout title="文章" description="秋海 2016 至 2026 年全部公开文章的按年归档。">
+  <PageIntro
+    eyebrow="Archive"
+    title="文章归档"
+    description={`按年份收录全部 ${posts.length} 篇公开文章，保留各自当时的语气。如果想先读代表作，可以从首页精选或专题页进入。`}
+  />
   <section class="shell page-content">
     {
-      posts.length > 0 ? (
-        <div class="page-article-list">{posts.map((post) => <ArticleCard post={post} />)}</div>
+      yearGroups.length > 0 ? (
+        <div class="archive-layout">
+          <nav class="archive-year-nav" aria-label="按年份跳转">
+            {yearGroups.map(({ year, items }) => (
+              <a class="archive-year-pill" href={`#year-${year}`}>
+                <span>{year}</span>
+                <small>{items.length}</small>
+              </a>
+            ))}
+          </nav>
+
+          <div class="archive-groups">
+            {yearGroups.map(({ year, items }) => (
+              <section class="archive-year-group" id={`year-${year}`} aria-labelledby={`heading-${year}`}>
+                <div class="archive-year-header">
+                  <h2 id={`heading-${year}`}>{year}</h2>
+                  <span>{items.length} 篇</span>
+                </div>
+                <ol class="archive-list">
+                  {items.map((post) => {
+                    const isCurated = CURATED_ARTICLE_SLUGS.has(post.data.slug);
+                    return (
+                      <li>
+                        <time datetime={post.data.publishedAt.toISOString()}>
+                          {formatMonthDay(post.data.publishedAt)}
+                        </time>
+                        <a href={`/articles/${post.data.slug}/`}>{post.data.title}</a>
+                        {isCurated && <span class="archive-badge">精选</span>}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            ))}
+          </div>
+        </div>
       ) : (
         <p class="empty-state">正式文章正在整理中。</p>
       )

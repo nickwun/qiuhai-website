@@ -11,32 +11,13 @@ export interface Project {
 
 export const PROJECTS: readonly Project[] = [
   {
-    title: "低心率慢跑手册",
-    description: "基于两年低心率训练和 24 次 MAF 测试整理的个人实践手册。",
-    status: "已发布",
-    link: null,
-    linkLabel: null,
-    featured: true,
-    order: 1,
-    purchaseControlled: true,
-  },
-  {
-    title: "Hui in Small Town China",
-    description: "用英文旁白记录中国县级市里的普通家庭、公共生活与日常变化。",
-    status: "持续更新",
-    link: null,
-    linkLabel: null,
-    featured: true,
-    order: 2,
-  },
-  {
     title: "秋海的个人网站",
-    description: "用于归档文章、展示作品和练习独立建站的长期项目。",
-    status: "建设中",
-    link: "/about/",
-    linkLabel: "了解这个网站",
-    featured: true,
-    order: 3,
+    description: "用于按年份归档公开文章、整理精选脉络的静态个人站点。",
+    status: "持续更新",
+    link: "/articles/",
+    linkLabel: "浏览文章归档",
+    featured: false,
+    order: 1,
   },
 ];
 

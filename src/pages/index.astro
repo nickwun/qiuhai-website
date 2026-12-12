@@ -1,15 +1,15 @@
 ---
 import ArticleCard from "../components/ArticleCard.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import { CATEGORY_NAMES, SITE, TOPICS } from "../consts";
-import { getProjects } from "../data/projects";
+import { CATEGORY_NAMES, FEATURED_ARTICLE_SLUGS, SITE, TOPICS } from "../consts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getPublicArticles } from "../lib/articles";
 
 const posts = await getPublicArticles();
-const featuredPosts = posts.filter(({ data }) => data.featured).slice(0, 6);
+const postBySlug = new Map(posts.map((post) => [post.data.slug, post]));
+const featuredPosts = FEATURED_ARTICLE_SLUGS.map((slug) => postBySlug.get(slug)).filter(
+  (post): post is (typeof posts)[number] => Boolean(post),
+);
 const latestPosts = posts.slice(0, 5);
-const featuredProjects = getProjects().filter((project) => project.featured);
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -30,8 +30,8 @@ const websiteJsonLd = {
       </div>
       <p class="hero-note">
         我是一名长期跑者和写作者。<br />
-        这里收录我关于跑步、创作和普通生活的长期记录，<br />
-        也展示正在进行的作品与项目。
+        这里按年份归档我过去十年的公开文字，<br />
+        记录跑步、亲人、家庭与普通中年生活。
       </p>
     </div>
   </section>
@@ -39,8 +39,8 @@ const websiteJsonLd = {
   <section class="section">
     <div class="shell">
       <div class="section-heading">
-        <h2>推荐文章</h2>
-        <p>从跑步、创作和生活里，选出几篇适合从这里开始的文字。</p>
+        <h2>精选</h2>
+        <p>从一千多篇公开文章里挑出六篇，适合从这里开始认识我的文字。</p>
       </div>
       {
         featuredPosts.length > 0 ? (
@@ -56,13 +56,13 @@ const websiteJsonLd = {
     <div class="shell">
       <div class="section-heading">
         <h2>五条脉络</h2>
-        <p>从这些年的公开文章里选出的精选，按五条脉络整理。</p>
+        <a class="text-link" href="/topics/">查看全部专题 →</a>
       </div>
       <div class="topic-grid">
         {
           TOPICS.map((topic) => (
             <a class="topic-card" href={`/topics/${topic.slug}/`}>
-              <span class="topic-marker">{topic.marker}</span>
+              <span class="topic-marker">{topic.marker} · {topic.articles.length} 篇</span>
               <h3>{topic.name}</h3>
               <p>{topic.description}</p>
             </a>
@@ -76,19 +76,19 @@ const websiteJsonLd = {
     <div class="shell">
       <div class="section-heading">
         <h2>最新文章</h2>
-        <a class="text-link" href="/articles/">查看全部文章 →</a>
+        <a class="text-link" href="/articles/">按年份查看全部 {posts.length} 篇 →</a>
       </div>
       {
         latestPosts.length > 0 ? (
           <ol class="latest-list">
             {latestPosts.map((post) => (
-            <li>
-              <time datetime={post.data.publishedAt.toISOString()}>
-                {post.data.publishedAt.toLocaleDateString("zh-CN")}
-              </time>
-              <a href={`/articles/${post.data.slug}/`}>{post.data.title}</a>
-              <span>{CATEGORY_NAMES[post.data.category]}</span>
-            </li>
+              <li>
+                <time datetime={post.data.publishedAt.toISOString()}>
+                  {post.data.publishedAt.toLocaleDateString("zh-CN")}
+                </time>
+                <a href={`/articles/${post.data.slug}/`}>{post.data.title}</a>
+                <span>{CATEGORY_NAMES[post.data.category]}</span>
+              </li>
             ))}
           </ol>
         ) : (
@@ -99,23 +99,11 @@ const websiteJsonLd = {
   </section>
 
   <section class="section">
-    <div class="shell">
-      <div class="section-heading">
-        <h2>作品与项目</h2>
-        <a class="text-link" href="/works/">查看作品页 →</a>
-      </div>
-      <div class="works-preview">
-        {featuredProjects.map((project) => <ProjectCard project={project} compact />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
     <div class="shell about-strip">
       <h2>关于秋海</h2>
       <div>
-        <p>我是秋海，一名长期跑者和写作者。</p>
-        <p>我跑步十多年，也持续用文字记录训练、家庭和生活中的变化。最近开始学习视频创作和 AI 编程，尝试把过去积累的文章、笔记和经验整理成可以长期保存的作品。</p>
+        <p>我是秋海，80 后，现居福建一座县级市，一名长期跑者和写作者。</p>
+        <p>跑步十三年，写公众号十年。这里收录的不是标准答案，而是一个普通中年人在日常、跑步、家庭与时间里的真实记录。</p>
         <a class="text-link" href="/about/">了解更多 →</a>
       </div>
     </div>

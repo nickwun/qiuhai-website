@@ -7,8 +7,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 const projects = getProjects();
 ---
 
-<BaseLayout title="作品" description="秋海的公开作品与项目。">
-  <PageIntro eyebrow="Works" title="作品与项目" description="这里归档已经适合公开展示的作品，也记录一些仍在缓慢推进的小项目。" />
+<BaseLayout title="作品" description="秋海的公开作品与项目留白页。">
+  <PageIntro
+    eyebrow="Works"
+    title="作品"
+    description="现阶段重心回到写作与长期归档，这里先留白，日后有值得长期保留的作品再陆续补充。"
+  />
   <section class="shell page-content work-list">
     {projects.map((project) => <ProjectCard project={project} />)}
   </section>

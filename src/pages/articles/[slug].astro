@@ -3,7 +3,7 @@ import { render, type CollectionEntry } from "astro:content";
 import { CATEGORY_NAMES, SITE } from "../../consts";
 import { SITE_CONFIG } from "../../config";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getPublicArticles } from "../../lib/articles";
+import { getPublicArticles, shouldShowArticleLead } from "../../lib/articles";
 
 export async function getStaticPaths() {
   const posts = await getPublicArticles();
@@ -47,7 +47,7 @@ const jsonLd = {
     <header class="article-header reading-width">
       <p class="eyebrow">{categoryName}</p>
       <h1>{post.data.title}</h1>
-      <p class="article-lead">{post.data.description}</p>
+      {shouldShowArticleLead(post) && <p class="article-lead">{post.data.description}</p>}
       <div class="article-byline">
         <span>{SITE.author}</span>
         <time datetime={post.data.publishedAt.toISOString()}>

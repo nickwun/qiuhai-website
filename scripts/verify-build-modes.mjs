@@ -54,9 +54,7 @@ try {
   assert.match(hiddenArticle, /两年 24 次 MAF 测试记录/);
   assert.match(visibleArticle, /两年 24 次 MAF 测试记录/);
   for (const outputText of [home, works]) {
-    assert.match(outputText, /低心率慢跑手册/);
-    assert.match(outputText, /已发布/);
-    assert.match(outputText, /购买入口将在网站正式上线后补充。/);
+    assert.doesNotMatch(outputText, /低心率慢跑手册|Hui in Small Town China/);
     assert.doesNotMatch(outputText, /href=""/);
   }
   assert.match(rss, /does-low-heart-rate-running-work/);

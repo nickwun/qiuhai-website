@@ -18,35 +18,27 @@ test("homepage and footer use the approved personal copy", () => {
   const home = read("dist/index.html");
 
   assert.match(home, /我是一名长期跑者和写作者。/);
-  assert.match(home, /这里收录我关于跑步、创作和普通生活的长期记录/);
-  assert.match(home, /也展示正在进行的作品与项目。/);
-  assert.match(home, /我是秋海，一名长期跑者和写作者。/);
-  assert.match(home, /我跑步十多年，也持续用文字记录训练、家庭和生活中的变化。/);
-  assert.match(home, /最近开始学习视频创作和 AI 编程/);
+  assert.match(home, /这里按年份归档我过去十年的公开文字/);
+  assert.match(home, /<h2>精选<\/h2>/);
+  assert.match(home, /跑步与自我/);
+  assert.match(home, /亲人与现场/);
+  assert.match(home, /父职与育儿/);
+  assert.match(home, /中年与自省/);
+  assert.match(home, /写作与 AI/);
   assert.match(home, /长期记录，诚实表达。/);
-  assert.doesNotMatch(home, /个人内容实验/);
+  assert.doesNotMatch(home, /个人内容实验|低心率慢跑手册|Hui in Small Town China/);
 });
 
-test("three typed projects render in order with honest link states", () => {
+test("works page remains minimal without retired handbook or YouTube entries", () => {
   assert.equal(existsSync(join(root, "src/data/projects.ts")), true, "missing project data module");
   const projects = read("src/data/projects.ts");
   for (const field of ["title", "description", "status", "link", "linkLabel", "featured", "order"])
     assert.match(projects, new RegExp(`\\b${field}\\b`), `project field missing: ${field}`);
 
-  const home = read("dist/index.html");
   const works = read("dist/works/index.html");
-  const titles = ["低心率慢跑手册", "Hui in Small Town China", "秋海的个人网站"];
-  const statuses = ["已发布", "持续更新", "建设中"];
-
-  for (const output of [home, works]) {
-    for (const title of titles) assert.match(output, new RegExp(title));
-    for (const status of statuses) assert.match(output, new RegExp(status));
-    assert.doesNotMatch(output, /href=""/);
-    assert.ok(titles.every((title, index) => output.indexOf(title) < (titles[index + 1] ? output.indexOf(titles[index + 1]) : Infinity)), "projects are out of order");
-  }
-
-  assert.match(works, /链接待补充/);
-  assert.match(works, /href="\/about\/"/);
+  assert.match(works, /秋海的个人网站/);
+  assert.doesNotMatch(works, /低心率慢跑手册|Hui in Small Town China|href=""/);
+  assert.match(works, /href="\/articles\/"/);
 });
 
 test("the import report records all formal sources, dates, cleanup, and privacy review", () => {
