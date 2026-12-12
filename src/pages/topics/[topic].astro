@@ -2,33 +2,55 @@
 import type { CollectionEntry } from "astro:content";
 import ArticleCard from "../../components/ArticleCard.astro";
 import PageIntro from "../../components/PageIntro.astro";
-import { TOPICS } from "../../consts";
+import { CATEGORIES, TOPICS } from "../../consts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getPublicArticles } from "../../lib/articles";
+import { getPublicArticles, pickTopicArticles } from "../../lib/articles";
 
 export async function getStaticPaths() {
   const allPosts = await getPublicArticles();
-  return TOPICS.map((topic) => ({
+  const featured = TOPICS.map((topic) => ({
     params: { topic: topic.slug },
     props: {
       topic,
-      posts: allPosts
-        .filter(({ data }) => data.category === topic.slug),
+      legacy: false,
+      posts: pickTopicArticles(allPosts, topic.articles, topic.slug),
     },
   }));
+  // 旧的按分类划分的专题地址保留，避免已有链接变成 404；它们不再出现在专题首页和首页的入口里。
+  const legacy = CATEGORIES.map((category) => ({
+    params: { topic: category.slug },
+    props: {
+      topic: category,
+      legacy: true,
+      posts: allPosts.filter(({ data }) => data.category === category.slug),
+    },
+  }));
+  return [...featured, ...legacy];
 }
 
 interface Props {
-  topic: (typeof TOPICS)[number];
+  topic: { slug: string; name: string; description: string; marker: string };
+  legacy: boolean;
   posts: CollectionEntry<"articles">[];
 }
 
-const { topic, posts } = Astro.props;
+const { topic, legacy, posts } = Astro.props;
 ---
 
 <BaseLayout title={`${topic.name}专题`} description={topic.description}>
-  <PageIntro eyebrow={`Topic ${topic.marker}`} title={topic.name} description={topic.description} />
+  <PageIntro
+    eyebrow={legacy ? `分类 ${topic.marker}` : `Topic ${topic.marker}`}
+    title={topic.name}
+    description={topic.description}
+  />
   <section class="shell page-content">
+    {
+      legacy && (
+        <p class="topic-legacy-note">
+          这是按旧分类整理的页面。现在的专题按五条脉络整理精选文章，<a class="text-link" href="/topics/">查看专题 →</a>
+        </p>
+      )
+    }
     {
       posts.length > 0 ? (
         <div class="page-article-list">{posts.map((post) => <ArticleCard post={post} />)}</div>

@@ -960,3 +960,9 @@ h3 {
     scroll-behavior: auto;
   }
 }
+
+.topic-archive-note,
+.topic-legacy-note {
+  margin-top: 28px;
+  color: var(--muted, inherit);
+}

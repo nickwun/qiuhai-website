@@ -2,24 +2,31 @@
 import PageIntro from "../../components/PageIntro.astro";
 import { TOPICS } from "../../consts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getPublicArticles } from "../../lib/articles";
+import { getPublicArticles, pickTopicArticles } from "../../lib/articles";
 
 const posts = await getPublicArticles();
+const topics = TOPICS.map((topic) => ({
+  ...topic,
+  count: pickTopicArticles(posts, topic.articles, topic.slug).length,
+}));
 ---
 
-<BaseLayout title="专题" description="秋海的跑步、创作与生活专题。">
-  <PageIntro eyebrow="Topics" title="专题" description="按长期关注的主题重新组织文章。先从三个最熟悉的方向开始。" />
+<BaseLayout title="专题" description="秋海的精选文章专题，按公众号历史文章的五条脉络整理。">
+  <PageIntro eyebrow="Topics" title="专题" description="从这些年的公开文章里选出的精选，按五条脉络整理。其余文章仍按时间收在文章列表里。" />
   <section class="shell page-content">
     <div class="topic-grid">
       {
-        TOPICS.map((topic) => (
+        topics.map((topic) => (
           <a class="topic-card" href={`/topics/${topic.slug}/`}>
-            <span class="topic-marker">{topic.marker} · {posts.filter(({ data }) => data.category === topic.slug).length} 篇</span>
+            <span class="topic-marker">{topic.marker} · {topic.count} 篇</span>
             <h2>{topic.name}</h2>
             <p>{topic.description}</p>
           </a>
         ))
       }
     </div>
+    <p class="topic-archive-note">
+      <a class="text-link" href="/articles/">查看全部文章 →</a>
+    </p>
   </section>
 </BaseLayout>
