@@ -175,6 +175,7 @@ export const TOPICS = [
       "wx-20260408-2651249601-1",
       "seen-without-being-watched",
       "wrestling-with-air",
+      "goodbye-2026",
     ],
   },
 ] as const;
