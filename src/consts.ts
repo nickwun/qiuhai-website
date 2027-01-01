@@ -115,6 +115,7 @@ export const TOPICS = [
       "wx-20260416-2651249871-1",
       "before-memory-fades-understanding-grandfather",
       "wx-20261006-2651251516-1",
+      "new-years-eve-2026",
     ],
   },
   {
